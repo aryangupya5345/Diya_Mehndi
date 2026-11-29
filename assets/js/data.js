@@ -17,7 +17,7 @@ const DEFAULT_MEHNDI_DATA = {
     instagram: "https://www.instagram.com/mehndiart_sakshi/",
     website: "https://mehndi-by-sakshi.netlify.app/",
     instagramHandle: "@mehndiart_sakshi",
-    googleMapsUrl: "https://maps.google.com/?q=Bridal+Mehndi+Artist+Hurhuru+Hazaribagh",
+    googleMapsUrl: "https://maps.app.goo.gl/VRjYkeZihyKcHmFu5",
     announcement: "Wedding & Festive Season Bookings Open! Reserve your bridal date early.",
     aboutBio: "Welcome to Sakshi Mehndi Atelier & Academy at Baba Path, Hurhuru, Hazaribagh. We are proud to be your premier bridal mehndi artist and academy, specializing in intricate traditional jaal, royal mandalas, modern floral patterns (hands and feet up to ankle), and professional online & offline mehndi classes. Every cone is freshly hand-made in our Hurhuru studio using 100% pure Rajasthani Sojat henna for a rich, guaranteed deep-dark stain. Available for studio appointments at our Hurhuru studio and online/offline classes.",
     yearsExperience: "5+",
