@@ -254,7 +254,7 @@ const _0xfbEnc = "eyJhcGlLZXkiOiJBSXphU3lDQW9QQzZkRllqY1FQemtqYVFKNmY1N3BmSFZXNG
           });
         }
         // Bridal & Academy booking buttons
-        else if (target.id === 'hero-book-btn' || (target.classList.contains('btn-primary') && text.toLowerCase().includes('book'))) {
+        else if (target.id === 'hero-whatsapp-btn' || (target.classList.contains('btn-primary') && text.toLowerCase().includes('book'))) {
           window.trackMehndiEvent('booking_intent_click', {
             button_text: text,
             page: window.location.pathname
@@ -263,7 +263,7 @@ const _0xfbEnc = "eyJhcGlLZXkiOiJBSXphU3lDQW9QQzZkRllqY1FQemtqYVFKNmY1N3BmSFZXNG
         // Gallery category filter clicks
         else if (target.classList.contains('filter-btn')) {
           window.trackMehndiEvent('gallery_filter_click', {
-            category: target.getAttribute('data-filter') || text
+            category: target.getAttribute('data-category') || text
           });
         }
       }, { passive: true });

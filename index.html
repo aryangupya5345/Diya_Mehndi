@@ -25,38 +25,57 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mehndi-by-sakshi.netlify.app/" />
 
-  <!-- Official Favicons & App Icons for Google Search & Browsers -->
+  <!-- Official Favicons, Web Manifest & App Icons for Google Search & Browsers -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#54191F" />
   <meta name="application-name" content="Sakshi Mehndi" />
   <meta name="apple-mobile-web-app-title" content="Sakshi Mehndi" />
 
   <!-- Open Graph / Facebook / WhatsApp -->
-  <meta property="og:type" content="business.business" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="Sakshi Mehndi" />
   <meta property="og:url" content="https://mehndi-by-sakshi.netlify.app/" />
   <meta property="og:title" content="Sakshi Mehndi | Best Bridal Mehndi Artist in Hazaribagh" />
   <meta property="og:description" content="Best bridal mehndi artist in Hazaribagh by Diya Sakshi. Specializing in bespoke bridal jaal, Arabic, mandalas &amp; organic Sojat henna. Book on WhatsApp or visit our Hurhuru studio." />
-  <meta property="og:image" content="assets/images/bridal_hero.jpg" />
+  <meta property="og:image" content="https://mehndi-by-sakshi.netlify.app/assets/images/bridal_hero.jpg" />
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://mehndi-by-sakshi.netlify.app/" />
-  <meta property="twitter:title" content="Sakshi Mehndi Atelier &amp; Academy" />
-  <meta property="twitter:description" content="Best bridal mehndi artist in Hazaribagh &amp; online/offline mehndi classes by Sakshi Mehndi Academy." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://mehndi-by-sakshi.netlify.app/" />
+  <meta name="twitter:title" content="Sakshi Mehndi | Best Bridal Mehndi Artist in Hazaribagh" />
+  <meta name="twitter:description" content="Best bridal mehndi artist in Hazaribagh &amp; online/offline mehndi classes by Sakshi Mehndi." />
   <meta name="twitter:creator" content="@mehndiart_sakshi" />
-  <meta property="twitter:image" content="assets/images/bridal_hero.jpg" />
+  <meta name="twitter:image" content="https://mehndi-by-sakshi.netlify.app/assets/images/bridal_hero.jpg" />
 
-  <!-- Google Web Fonts: Cormorant Garamond, Cinzel & Plus Jakarta Sans -->
+  <!-- Google Web Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=4.6" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5.0" />
+
+  <!-- Dedicated WebSite Schema for Google Search Site Name Signal -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://mehndi-by-sakshi.netlify.app/#website",
+    "name": "Sakshi Mehndi",
+    "alternateName": [
+      "Sakshi Mehndi Atelier",
+      "Sakshi Mehndi Academy",
+      "Sakshi Mehndi Atelier & Academy"
+    ],
+    "url": "https://mehndi-by-sakshi.netlify.app/"
+  }
+  </script>
 
   <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
   <script type="application/ld+json">
@@ -64,26 +83,28 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "@id": "https://mehndi-by-sakshi.netlify.app/#website",
-        "name": "Sakshi Mehndi",
-        "alternateName": [
-          "Sakshi Mehndi Atelier",
-          "Sakshi Mehndi Academy",
-          "Sakshi Mehndi Atelier & Academy"
-        ],
-        "url": "https://mehndi-by-sakshi.netlify.app/",
-        "description": "Premier bridal mehndi artist, designer, and online/offline academy in Hazaribagh."
-      },
-      {
         "@type": "BeautySalon",
         "@id": "https://mehndi-by-sakshi.netlify.app/#business",
-        "name": "Sakshi Mehndi Atelier & Academy",
+        "name": "Sakshi Mehndi",
+        "alternateName": "Sakshi Mehndi Atelier & Academy",
         "url": "https://mehndi-by-sakshi.netlify.app/",
-        "image": "assets/images/bridal_hero.jpg",
+        "image": "https://mehndi-by-sakshi.netlify.app/assets/images/bridal_hero.jpg",
+        "logo": "https://mehndi-by-sakshi.netlify.app/assets/images/favicon-512.png",
         "priceRange": "Enquiry",
         "telephone": "+91 75649 69450",
         "hasMap": "https://maps.app.goo.gl/VRjYkeZihyKcHmFu5",
+        "areaServed": {
+          "@type": "City",
+          "name": "Hazaribagh"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "09:00",
+            "closes": "20:00"
+          }
+        ],
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 23.9786737,
@@ -106,7 +127,7 @@
           "ratingValue": "4.9",
           "reviewCount": "18"
         },
-        "description": "Bespoke bridal mehndi artist, designer, and academy in Hazaribagh offering bridal couture henna, 100% organic Sojat henna cones, and online & offline mehndi classes."
+        "description": "Sakshi Mehndi — Premier bridal mehndi artist, designer, and academy in Hazaribagh offering bridal couture henna, 100% organic Sojat henna cones, and online & offline mehndi classes."
       },
       {
         "@type": "Course",
@@ -115,7 +136,7 @@
         "description": "Learn mehndi through online instruction with Sakshi Mehndi Academy. Explore online mehndi classes, develop your mehndi skills and enquire about courses through WhatsApp.",
         "provider": {
           "@type": "Organization",
-          "name": "Sakshi Mehndi Academy",
+          "name": "Sakshi Mehndi",
           "sameAs": "https://mehndi-by-sakshi.netlify.app/"
         },
         "courseMode": "online"
@@ -127,7 +148,7 @@
         "description": "Attend in-person mehndi classes and hands-on bridal training at our Hurhuru studio in Hazaribagh with Sakshi Mehndi Academy.",
         "provider": {
           "@type": "Organization",
-          "name": "Sakshi Mehndi Academy",
+          "name": "Sakshi Mehndi",
           "sameAs": "https://mehndi-by-sakshi.netlify.app/"
         },
         "courseMode": "onsite"
@@ -141,7 +162,7 @@
             "name": "Who is the best bridal mehndi artist in Hazaribagh?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sakshi Mehndi Atelier & Academy, led by Diya Sakshi at Baba Path, Hurhuru, is widely recognized as the premier bridal mehndi artist in Hazaribagh. We specialize in bespoke royal jaal, lotus mandalas, modern Gulf Arabic flow, and hand-craft fresh 100% organic Rajasthani Sojat henna cones with a guaranteed 48-hour deep mahogany dark stain."
+              "text": "Sakshi Mehndi (Sakshi Mehndi Atelier & Academy), led by Diya Sakshi at Baba Path, Hurhuru, is widely recognized as the premier bridal mehndi artist in Hazaribagh. We specialize in bespoke royal jaal, lotus mandalas, modern Gulf Arabic flow, and hand-craft fresh 100% organic Rajasthani Sojat henna cones with a guaranteed 48-hour deep mahogany dark stain."
             }
           },
           {
@@ -305,6 +326,7 @@
           </div>
 
           <h1 class="hero-headline" id="hero-headline-title">
+            <span class="hero-brand-kicker">Sakshi Mehndi</span>
             Best Bridal Mehndi Artist in <span class="text-gold">Hazaribagh</span>
           </h1>
 
@@ -545,7 +567,7 @@
       <div class="container">
         <header class="section-header">
           <span class="section-tag" id="contact-tag">Reserve Your Date</span>
-          <h2 class="section-title" id="contact-title">Connect on whatsapp</h2>
+          <h2 class="section-title" id="contact-title">Connect on WhatsApp</h2>
           <p class="section-subtitle" id="contact-subtitle">Plan ahead to secure your wedding or festive appointment slot.</p>
         </header>
 
@@ -590,14 +612,14 @@
 
           <!-- Bridal Inquiry / Booking Form -->
           <div class="inquiry-form-card glass-card">
-            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--theme-primary); margin-bottom: 0.5rem;">
-              Connect on whatsapp
+            <h3 id="contact-form-title" style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--theme-primary); margin-bottom: 0.5rem;">
+              Connect on WhatsApp
             </h3>
             <p style="font-size: 0.88rem; color: var(--theme-text-muted); margin-bottom: 1.5rem;">
               Fill in your celebration details below and we'll respond with availability and pricing on WhatsApp.
             </p>
 
-            <form onsubmit="handleBridalInquirySubmit(event)">
+            <form id="appointment-form" onsubmit="handleBridalInquirySubmit(event)">
               <div class="form-group">
                 <label class="form-label" for="inquiry-name">Your Full Name *</label>
                 <input type="text" id="inquiry-name" class="form-input" placeholder="e.g. Priyal Singhania" required />
@@ -717,9 +739,11 @@
   <!-- ==========================================================================
        IMAGE LIGHTBOX MODAL
        ========================================================================== -->
-  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true">
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Artwork Preview">
     <div class="lightbox-content">
-      <button onclick="closeLightbox()" style="position: absolute; top: 1rem; right: 1rem; z-index: 10; color: #fff; font-size: 1.8rem; background: rgba(0,0,0,0.5); width: 40px; height: 40px; border-radius: 50%;">✕</button>
+      <button type="button" class="lightbox-close-btn" onclick="closeLightbox()" aria-label="Close Preview" style="position: absolute; top: 1rem; right: 1rem; z-index: 10; color: #fff; font-size: 1.5rem; background: rgba(0,0,0,0.55); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">✕</button>
+      <button type="button" class="lightbox-nav-btn lightbox-prev-btn" onclick="navigateLightbox(-1)" aria-label="Previous Artwork" title="Previous">&#8249;</button>
+      <button type="button" class="lightbox-nav-btn lightbox-next-btn" onclick="navigateLightbox(1)" aria-label="Next Artwork" title="Next">&#8250;</button>
       <img src="" id="lightbox-img" alt="Mehndi Artwork Large Preview" />
       <div class="lightbox-details">
         <div>
@@ -792,751 +816,7 @@
     </div>
   </div>
 
-  <!-- ==========================================================================
-       WEBSITE OWNER CUSTOMIZATION PORTAL (ADMIN DASHBOARD MODAL)
-       ========================================================================== -->
-  <div class="admin-modal-overlay" id="admin-modal-overlay">
-        <!-- PIN Verification Dialog -->
-    <div class="pin-dialog" id="admin-pin-view" style="display: none;">
-      <div class="pin-dialog-emblem">👑</div>
-      <h3 class="pin-dialog-title">Owner Atelier Portal</h3>
-      <p class="pin-dialog-desc">
-        Enter your owner passcode to manage live artworks, contacts, bridal bookings, and academy courses.
-      </p>
-      <div class="pin-input-group">
-        <input type="password" id="admin-pin-input" class="form-input pin-input" maxlength="8" placeholder="••••••" onkeydown="if(event.key==='Enter') AdminPortal.verifyPin()" />
-        <button id="admin-pin-submit-btn" class="btn btn-primary pin-submit-btn" onclick="AdminPortal.verifyPin()">Login</button>
-      </div>
-      <div id="admin-pin-status" style="min-height: 1.3rem; font-size: 0.82rem; margin-bottom: 0.85rem; font-weight: 500;"></div>
-      <button class="btn btn-outline btn-sm pin-cancel-btn" onclick="AdminPortal.close()">Cancel</button>
-    </div>
-
-    <!-- Main Full Customization Dashboard -->
-    <div class="admin-modal" id="admin-dashboard-view" style="display: none;">
-      <!-- Luxury Unified Header -->
-      <div class="admin-header">
-        <div class="admin-brand-lockup">
-          <div class="admin-emblem-badge">
-            <span class="admin-emblem-icon">👑</span>
-          </div>
-          <div class="admin-title-group">
-            <div class="admin-title-row">
-              <h3 class="admin-main-title">Sakshi Mehndi Atelier</h3>
-              <span class="admin-live-badge">
-                <span class="admin-pulse-dot"></span> Live Cloud Sync
-              </span>
-            </div>
-            <p class="admin-sub-title">Master Atelier Suite • Real-time Worldwide Publishing</p>
-          </div>
-        </div>
-
-        <div class="admin-header-actions">
-          <div class="admin-quick-jump-box">
-            <span class="admin-quick-jump-icon">⚡</span>
-            <select id="admin-quick-select" class="admin-modern-select" onchange="AdminPortal.switchTab(this.value)">
-              <option value="profile">🏢 Brand &amp; Contacts</option>
-              <option value="gallery">🎨 Mehndi Artworks (Upload/Delete)</option>
-              <option value="products">🛍️ Shop &amp; Organic Cones</option>
-              <option value="services">💍 Bridal &amp; Festive Services</option>
-              <option value="hero">✍️ Hero &amp; Website Texts</option>
-              <option value="courses">🎓 Academy &amp; Masterclasses</option>
-              <option value="reviews">⭐ Customer Reviews</option>
-              <option value="google">🌐 Google SEO &amp; Security</option>
-            </select>
-          </div>
-          <button id="admin-modal-close" class="admin-close-btn" aria-label="Close Admin Modal">✕</button>
-        </div>
-      </div>
-
-      <!-- Navigation Tabs (Sleek Single-Tier Navigation Bar) -->
-      <nav class="admin-tabs" aria-label="Admin Tabs">
-        <button class="admin-tab-btn active" data-tab="profile">
-          <span>🏢 Contacts &amp; Brand</span>
-        </button>
-        <button class="admin-tab-btn" data-tab="gallery">
-          <span>🎨 Mehndi Artworks</span>
-        </button>
-        <button class="admin-tab-btn" data-tab="products">
-          <span>🛍️ Henna Shop</span>
-        </button>
-        <button class="admin-tab-btn" data-tab="services">
-          <span>💍 Bridal Services</span>
-        </button>
-        <button class="admin-tab-btn" data-tab="hero">
-          <span>✍️ Hero &amp; Texts</span>
-        </button>
-        <button class="admin-tab-btn" data-tab="courses">
-          <span>🎓 Academy &amp; Courses</span>
-        </button>
-        <button class="admin-tab-btn" data-tab="reviews">
-          <span>⭐ Reviews</span>
-        </button>
-        <button class="admin-tab-btn" data-tab="google">
-          <span>🌐 SEO &amp; Backup</span>
-        </button>
-      </nav>
-
-      <!-- Tab Content Area -->
-      <div class="admin-body">
-        <!-- TAB 1: PROFILE & CONTACTS -->
-        <section class="admin-tab-content active" id="admin-tab-profile">
-          <!-- Quick Jump Management Hub Cards -->
-          <div style="background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
-              <span style="font-size: 0.85rem; font-weight: 700; color: var(--theme-gold-light); text-transform: uppercase; letter-spacing: 0.05em;">
-                ✨ Quick Atelier Control Hub (Click to jump directly):
-              </span>
-              <span style="font-size: 0.75rem; color: var(--theme-text-muted);">Full control of live site elements</span>
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
-              <button type="button" onclick="AdminPortal.switchTab('gallery')" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #ffffff; text-align: left; cursor: pointer; transition: all 0.2s;">
-                <span style="font-size: 1.6rem;">🎨</span>
-                <div>
-                  <div style="font-weight: 700; font-size: 0.9rem; color: var(--theme-gold);">Mehndi Arts Gallery</div>
-                  <div style="font-size: 0.75rem; color: var(--theme-text-muted);">Upload &amp; delete art photos</div>
-                </div>
-              </button>
-              <button type="button" onclick="AdminPortal.switchTab('products')" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #ffffff; text-align: left; cursor: pointer; transition: all 0.2s;">
-                <span style="font-size: 1.6rem;">🛍️</span>
-                <div>
-                  <div style="font-weight: 700; font-size: 0.9rem; color: var(--theme-gold);">Selling Items</div>
-                  <div style="font-size: 0.75rem; color: var(--theme-text-muted);">List, edit &amp; remove products</div>
-                </div>
-              </button>
-              <button type="button" onclick="AdminPortal.switchTab('services')" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #ffffff; text-align: left; cursor: pointer; transition: all 0.2s;">
-                <span style="font-size: 1.6rem;">💍</span>
-                <div>
-                  <div style="font-weight: 700; font-size: 0.9rem; color: var(--theme-gold);">Services &amp; Packages</div>
-                  <div style="font-size: 0.75rem; color: var(--theme-text-muted);">Add &amp; customize packages</div>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--theme-primary); margin-bottom: 1rem;">
-            Business Profile &amp; Contact Information
-          </h4>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Brand / Business Name</label>
-              <input type="text" id="admin-brand-name" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Lead Artist Name</label>
-              <input type="text" id="admin-artist-name" class="form-input" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Brand Tagline / Subtitle</label>
-            <input type="text" id="admin-tagline" class="form-input" />
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">WhatsApp Number (For Orders &amp; Bookings)</label>
-              <input type="text" id="admin-whatsapp" class="form-input" placeholder="e.g. 917564969450 (Country code, no +)" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Display Phone Number</label>
-              <input type="text" id="admin-phone" class="form-input" placeholder="+91 75649 69450" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">City &amp; Coverage Area</label>
-            <input type="text" id="admin-city" class="form-input" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Physical Studio Address</label>
-            <input type="text" id="admin-address" class="form-input" />
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Instagram Profile URL</label>
-              <input type="url" id="admin-instagram" class="form-input" placeholder="https://www.instagram.com/mehndiart_sakshi/" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Instagram Handle</label>
-              <input type="text" id="admin-ig-handle" class="form-input" placeholder="@mehndiart_sakshi" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Google Maps Location Link</label>
-            <input type="text" id="admin-maps-url" class="form-input" placeholder="e.g. https://maps.app.goo.gl/... or paste Google Maps share link" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Top Announcement Bar Text</label>
-            <input type="text" id="admin-announcement" class="form-input" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">About / Artist Bio</label>
-            <textarea id="admin-about-bio" class="form-textarea" rows="3"></textarea>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Years of Experience</label>
-              <input type="text" id="admin-stat-years" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Brides Dressed</label>
-              <input type="text" id="admin-stat-brides" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Students Trained</label>
-              <input type="text" id="admin-stat-students" class="form-input" />
-            </div>
-          </div>
-
-          <div style="background: var(--theme-bg-surface); padding: 1.15rem; border-radius: var(--radius-sm); border: 1px dashed var(--theme-gold); margin-top: 1.5rem;">
-            <h5 style="color: var(--theme-primary); font-size: 0.98rem; font-weight: 700; margin-bottom: 0.35rem;">🔐 Owner Security: Change Dashboard Passcode (PIN)</h5>
-            <p style="font-size: 0.8rem; color: var(--theme-text-muted); margin-bottom: 0.75rem;">Set a custom secret PIN to access this Owner Atelier Dashboard safely.</p>
-            <div style="display: flex; gap: 0.75rem; align-items: center;">
-              <input type="password" id="admin-new-pin" class="form-input" style="max-width: 160px; text-align: center; font-size: 1.1rem; letter-spacing: 0.25em;" placeholder="New PIN" maxlength="8" />
-              <button type="button" class="btn btn-gold btn-sm" onclick="AdminPortal.changePin()">Update Passcode</button>
-            </div>
-          </div>
-
-          <button class="btn btn-primary" onclick="AdminPortal.saveProfile()" style="margin-top: 1.5rem;">
-            💾 Save Profile &amp; Apply Live
-          </button>
-        </section>
-
-        <!-- TAB 2: HERO & ALL WEBSITE TEXTS -->
-        <section class="admin-tab-content" id="admin-tab-hero">
-          <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--theme-primary); margin-bottom: 0.5rem;">
-            Edit Hero Section &amp; Headlines
-          </h4>
-          <p style="font-size: 0.85rem; color: var(--theme-text-muted); margin-bottom: 1.25rem;">
-            Full control over every major heading and text displayed on the homepage.
-          </p>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Hero Badge 1</label>
-              <input type="text" id="admin-hero-tag1" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Hero Badge 2</label>
-              <input type="text" id="admin-hero-tag2" class="form-input" />
-            </div>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Headline First Part</label>
-              <input type="text" id="admin-hero-headline-main" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Headline Highlight (Gold)</label>
-              <input type="text" id="admin-hero-headline-highlight" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Headline Ending</label>
-              <input type="text" id="admin-hero-headline-end" class="form-input" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Hero Lead Paragraph Text</label>
-            <textarea id="admin-hero-lead" class="form-textarea" rows="3"></textarea>
-          </div>
-
-          <!-- Hero Image Upload -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: flex-end;">
-            <div class="form-group">
-              <label class="form-label">Upload New Hero Photo from Device</label>
-              <input type="file" id="hero-image-file" class="form-input" accept="image/*" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Or Hero Image URL</label>
-              <input type="text" id="admin-hero-image-url" class="form-input" />
-            </div>
-          </div>
-
-          <div style="margin: 0.5rem 0;">
-            <img id="admin-hero-img-preview" src="" alt="Hero Preview" style="display: none; max-height: 120px; border-radius: 8px; border: 1px solid var(--theme-border);" />
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Floating Card Title</label>
-              <input type="text" id="admin-hero-badge-title" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Floating Card Subtitle</label>
-              <input type="text" id="admin-hero-badge-text" class="form-input" />
-            </div>
-          </div>
-
-          <h5 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--theme-primary); margin: 1.5rem 0 0.75rem 0;">
-            Customize Section Headings
-          </h5>
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Gallery Section Title</label>
-              <input type="text" id="admin-sh-gallery-title" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Services Section Title</label>
-              <input type="text" id="admin-sh-services-title" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Shop Section Title</label>
-              <input type="text" id="admin-sh-shop-title" class="form-input" />
-            </div>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Academy Section Title</label>
-              <input type="text" id="admin-sh-academy-title" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Reviews Section Title</label>
-              <input type="text" id="admin-sh-reviews-title" class="form-input" />
-            </div>
-          </div>
-
-          <button class="btn btn-primary" onclick="AdminPortal.saveHeroAndTexts()" style="margin-top: 1rem;">
-            💾 Save All Texts &amp; Apply Live
-          </button>
-        </section>
-
-        <!-- TAB 3: MEHNDI ARTS GALLERY MANAGER -->
-        <section class="admin-tab-content" id="admin-tab-gallery">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--theme-primary);">
-              Mehndi Art Gallery Portfolio
-            </h4>
-            <button class="btn btn-gold btn-sm" onclick="AdminPortal.resetArtForm()">+ Add New Artwork</button>
-          </div>
-
-          <!-- Add / Edit Art Form -->
-          <div id="art-form-container" style="background: var(--theme-bg-subtle); padding: 1.35rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--theme-border);">
-            <h5 style="font-weight: 700; color: var(--theme-primary); margin-bottom: 0.75rem;" id="art-form-title">
-              Add or Edit Mehndi Artwork
-            </h5>
-                        <form onsubmit="AdminPortal.saveArtwork(event)">
-              <input type="hidden" id="art-edit-id" />
-              
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label">Artwork Title <span style="font-weight: normal; color: var(--theme-text-muted);">(Optional)</span></label>
-                  <input type="text" id="art-title-input" class="form-input" placeholder="Optional — e.g. Royal Bridal Jaal (or leave blank)" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Category</label>
-                  <select id="art-category-input" class="form-select">
-                    <option value="bridal">👰 Bridal Couture</option>
-                    <option value="customer">📸 Customer's Gallery (Real Brides)</option>
-                    <option value="arabic">🌿 Arabic &amp; Gulf Flow</option>
-                    <option value="minimal">🌸 Lotus Mandala &amp; Minimal</option>
-                    <option value="feet">🦶 Bridal Feet &amp; Payal</option>
-                    <option value="festive">🎉 Festive &amp; Sangeet</option>
-                    <option value="jewelry">💍 Finger &amp; Jewelry Art</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label">Category Label (Display badge)</label>
-                  <input type="text" id="art-catlabel-input" class="form-input" placeholder="e.g. Bridal Full Hand" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Tags (comma-separated)</label>
-                  <input type="text" id="art-tags-input" class="form-input" placeholder="Bridal, Peacock, Royal, Jaal" />
-                </div>
-              </div>
-
-              <!-- Image Input Options (Bulk Multi-Select Enabled) -->
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: flex-end;">
-                <div class="form-group">
-                  <label class="form-label">Upload Photo(s) from Device <span style="font-weight: 700; color: var(--theme-gold);">(Select Multiple Photos!)</span></label>
-                  <input type="file" id="art-image-file" class="form-input" accept="image/*" multiple />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Or Image URL</label>
-                  <input type="text" id="art-image-url" class="form-input" placeholder="assets/images/bridal_hero.jpg" />
-                </div>
-              </div>
-
-              <div id="art-multi-preview" style="display: none; margin: 0.6rem 0; padding: 0.75rem; background: var(--theme-bg-subtle); border-radius: 8px; border: 1.5px dashed var(--theme-gold);"></div>
-
-              <div style="margin: 0.5rem 0;">
-                <img id="art-img-preview" src="" alt="Preview" style="display: none; max-height: 120px; border-radius: 6px; border: 1px solid var(--theme-border);" />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Design Description <span style="font-weight: normal; color: var(--theme-text-muted);">(Optional)</span></label>
-                <textarea id="art-desc-input" class="form-textarea" rows="2" placeholder="Optional description — or leave completely blank..."></textarea>
-              </div>
-
-              <div style="display: flex; gap: 0.75rem;">
-                <button type="submit" class="btn btn-primary btn-sm">
-                  <span id="art-form-btn-text">Add Artwork</span>
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="AdminPortal.resetArtForm()">Clear</button>
-              </div>
-            </form>
-          </div>
-
-          <!-- Existing Artworks Table -->
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Thumb</th>
-                <th>Title &amp; Category</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-gallery-list">
-              <!-- Dynamically rendered -->
-            </tbody>
-          </table>
-        </section>
-
-        <!-- TAB 4: SHOP ITEMS & CONES MANAGER -->
-        <section class="admin-tab-content" id="admin-tab-products">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--theme-primary);">
-              Shop Items &amp; Products
-            </h4>
-            <button class="btn btn-gold btn-sm" onclick="AdminPortal.resetProductForm()">+ Add New Product</button>
-          </div>
-
-          <!-- Add / Edit Product Form -->
-          <div id="prod-form-container" style="background: var(--theme-bg-subtle); padding: 1.35rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--theme-border);">
-            <h5 style="font-weight: 700; color: var(--theme-primary); margin-bottom: 0.75rem;" id="prod-form-title">
-              Add or Edit Product
-            </h5>
-            <form onsubmit="AdminPortal.saveProduct(event)">
-              <input type="hidden" id="prod-edit-id" />
-
-              <div class="form-group">
-                <label class="form-label">Product Name *</label>
-                <input type="text" id="prod-name-input" class="form-input" placeholder="e.g. Organic Sojat Bridal Cones (Pack of 5)" required />
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label">Pack Size / Quantity</label>
-                  <input type="text" id="prod-weight-input" class="form-input" placeholder="e.g. Pack of 5 Cones (30g each)" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Freshness / Shelf Life</label>
-                  <input type="text" id="prod-shelf-input" class="form-input" placeholder="e.g. Keep frozen up to 6 months" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Product Badge</label>
-                  <input type="text" id="prod-badge-input" class="form-input" placeholder="Bestseller / 100% Organic" />
-                </div>
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label">Category</label>
-                  <select id="prod-category-input" class="form-select">
-                    <option value="cones">Henna Cones</option>
-                    <option value="powder">Henna Powder</option>
-                    <option value="oils">Essential Oils</option>
-                    <option value="tools">Practice Boards &amp; Tools</option>
-                    <option value="kits">Master Toolkits</option>
-                  </select>
-                </div>
-                <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1.8rem;">
-                  <input type="checkbox" id="prod-stock-input" checked style="width: 18px; height: 18px;" />
-                  <label class="form-label" for="prod-stock-input" style="margin-bottom: 0;">Currently In Stock</label>
-                </div>
-              </div>
-
-              <!-- Product Image -->
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: flex-end;">
-                <div class="form-group">
-                  <label class="form-label">Upload Product Photo</label>
-                  <input type="file" id="prod-image-file" class="form-input" accept="image/*" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Or Image URL</label>
-                  <input type="text" id="prod-image-url" class="form-input" placeholder="assets/images/henna_cones.jpg" />
-                </div>
-              </div>
-
-              <div style="margin: 0.5rem 0;">
-                <img id="prod-img-preview" src="" alt="Preview" style="display: none; max-height: 120px; border-radius: 6px; border: 1px solid var(--theme-border);" />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Product Description</label>
-                <textarea id="prod-desc-input" class="form-textarea" rows="2" placeholder="Details about ingredients, stain performance, packaging..."></textarea>
-              </div>
-
-              <div style="display: flex; gap: 0.75rem;">
-                <button type="submit" class="btn btn-primary btn-sm">
-                  <span id="prod-form-btn-text">Add Product</span>
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="AdminPortal.resetProductForm()">Clear</button>
-              </div>
-            </form>
-          </div>
-
-          <!-- Products Table -->
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Thumb</th>
-                <th>Product &amp; Specs</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-products-list">
-              <!-- Dynamically rendered -->
-            </tbody>
-          </table>
-        </section>
-
-        <!-- TAB 5: SERVICES & PACKAGES MANAGER -->
-        <section class="admin-tab-content" id="admin-tab-services">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--theme-primary);">
-              Services &amp; Packages Manager
-            </h4>
-            <button class="btn btn-gold btn-sm" onclick="AdminPortal.resetServiceForm()">+ Add New Service</button>
-          </div>
-
-          <div id="srv-form-container" style="background: var(--theme-bg-subtle); padding: 1.35rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--theme-border);">
-            <h5 style="font-weight: 700; color: var(--theme-primary); margin-bottom: 0.75rem;">
-              Add or Edit Service Package
-            </h5>
-            <form onsubmit="AdminPortal.saveService(event)">
-              <input type="hidden" id="srv-edit-id" />
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label">Service Title *</label>
-                  <input type="text" id="srv-title-input" class="form-input" placeholder="e.g. Haute Couture Bridal Mehndi" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Subtitle / Occasion Focus</label>
-                  <input type="text" id="srv-subtitle-input" class="form-input" placeholder="e.g. Personalized Wedding Storytelling" />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Duration</label>
-                <input type="text" id="srv-duration-input" class="form-input" placeholder="e.g. 4 - 6 Hours" />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Service Description</label>
-                <textarea id="srv-desc-input" class="form-textarea" rows="2"></textarea>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Features Included (One per line)</label>
-                <textarea id="srv-features-input" class="form-textarea" rows="3" placeholder="Both hands up to mid-forearm&#10;Intricate traditional jaal &amp; mandalas&#10;Feet up to ankle"></textarea>
-              </div>
-
-              <div style="display: flex; gap: 0.75rem;">
-                <button type="submit" class="btn btn-primary btn-sm">
-                  <span id="srv-form-btn-text">Add Service</span>
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="AdminPortal.resetServiceForm()">Clear</button>
-              </div>
-            </form>
-          </div>
-
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Service &amp; Duration</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-services-list">
-              <!-- Dynamically rendered -->
-            </tbody>
-          </table>
-        </section>
-
-        <!-- TAB 6: TEACH / ACADEMY COURSES MANAGER -->
-        <section class="admin-tab-content" id="admin-tab-courses">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--theme-primary);">
-              Teach &amp; Academy Masterclasses
-            </h4>
-            <button class="btn btn-gold btn-sm" onclick="AdminPortal.resetCourseForm()">+ Add New Course</button>
-          </div>
-
-          <div id="course-form-container" style="background: var(--theme-bg-subtle); padding: 1.35rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--theme-border);">
-            <h5 style="font-weight: 700; color: var(--theme-primary); margin-bottom: 0.75rem;">
-              Add or Edit Course
-            </h5>
-            <form onsubmit="AdminPortal.saveCourse(event)">
-              <input type="hidden" id="course-edit-id" />
-
-              <div class="form-group">
-                <label class="form-label">Course Title *</label>
-                <input type="text" id="course-title-input" class="form-input" placeholder="e.g. Complete Bridal Artist Certification" required />
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label">Course Fee (₹) *</label>
-                  <input type="number" id="course-fee-input" class="form-input" placeholder="7999" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Duration</label>
-                  <input type="text" id="course-duration-input" class="form-input" placeholder="4 Weeks (16 Sessions)" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Mode</label>
-                  <input type="text" id="course-mode-input" class="form-input" placeholder="Studio & Live Online" />
-                </div>
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: flex-end;">
-                <div class="form-group">
-                  <label class="form-label">Upload Course Thumbnail</label>
-                  <input type="file" id="course-image-file" class="form-input" accept="image/*" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Or Image URL</label>
-                  <input type="text" id="course-image-url" class="form-input" placeholder="assets/images/teach_mehndi.jpg" />
-                </div>
-              </div>
-
-              <div style="margin: 0.5rem 0;">
-                <img id="course-img-preview" src="" alt="Preview" style="display: none; max-height: 120px; border-radius: 6px; border: 1px solid var(--theme-border);" />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Course Description</label>
-                <textarea id="course-desc-input" class="form-textarea" rows="2"></textarea>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Syllabus Highlights (One topic per line)</label>
-                <textarea id="course-syllabus-input" class="form-textarea" rows="3"></textarea>
-              </div>
-
-              <div style="display: flex; gap: 0.75rem;">
-                <button type="submit" class="btn btn-primary btn-sm">
-                  <span id="course-form-btn-text">Add Course</span>
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="AdminPortal.resetCourseForm()">Clear</button>
-              </div>
-            </form>
-          </div>
-
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Thumb</th>
-                <th>Course Details</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-courses-list">
-              <!-- Dynamically rendered -->
-            </tbody>
-          </table>
-        </section>
-
-        <!-- TAB 7: CUSTOMER REVIEWS MANAGER -->
-        <section class="admin-tab-content" id="admin-tab-reviews">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--theme-primary);">
-              Client Reviews &amp; Testimonials
-            </h4>
-            <span style="font-size: 0.85rem; color: var(--theme-text-muted);">Manage bride reviews and student feedback</span>
-          </div>
-
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Review Details</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="admin-reviews-list">
-              <!-- Dynamically rendered -->
-            </tbody>
-          </table>
-        </section>
-
-        <!-- TAB 8: GOOGLE SEARCH & DATA BACKUP -->
-        <section class="admin-tab-content" id="admin-tab-google">
-          <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--theme-primary); margin-bottom: 0.5rem;">
-            Google Search Indexing &amp; Data Hub
-          </h4>
-          <p style="font-size: 0.88rem; color: var(--theme-text-muted); margin-bottom: 1.5rem;">
-            Follow these simple steps to publish your website publicly on Google and backup all your customizations.
-          </p>
-
-          <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
-            <div style="background: var(--theme-bg-subtle); padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--theme-gold);">
-              <h5 style="font-weight: 700; color: var(--theme-primary); margin-bottom: 0.25rem;">Step 1: Host Publicly for Free</h5>
-              <p style="font-size: 0.88rem; color: var(--theme-text-muted);">
-                Go to <strong>Netlify</strong> (drag and drop this Mehndi folder into netlify.com), <strong>Vercel</strong>, or <strong>GitHub Pages</strong>. You get a live <code>https://...</code> link immediately!
-              </p>
-            </div>
-
-            <div style="background: var(--theme-bg-subtle); padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--theme-gold);">
-              <h5 style="font-weight: 700; color: var(--theme-primary); margin-bottom: 0.25rem;">Step 2: Submit to Google Search Console</h5>
-              <p style="font-size: 0.88rem; color: var(--theme-text-muted);">
-                Go to <a href="https://search.google.com/search-console" target="_blank" rel="noopener" style="color: var(--theme-gold); text-decoration: underline;">Google Search Console</a>, enter your website URL, and submit your <code>sitemap.xml</code>.
-              </p>
-            </div>
-
-            <div style="background: var(--theme-bg-subtle); padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--theme-gold);">
-              <h5 style="font-weight: 700; color: var(--theme-primary); margin-bottom: 0.25rem;">Step 3: Create Google Business Profile (Google Maps)</h5>
-              <p style="font-size: 0.88rem; color: var(--theme-text-muted);">
-                Set up a free profile on <a href="https://business.google.com" target="_blank" rel="noopener" style="color: var(--theme-gold); text-decoration: underline;">Google Business Profile</a> with your Atelier name, phone, address, and website URL.
-              </p>
-            </div>
-          </div>
-
-          <div style="border-top: 1px solid var(--theme-border); padding-top: 1.5rem;">
-            <h5 style="font-weight: 700; color: var(--theme-primary); margin-bottom: 0.75rem;">
-              Website Backup &amp; Synchronization
-            </h5>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-              <button class="btn btn-primary btn-sm" onclick="AdminPortal.copyDataAsJson()">
-                <span>📋 Copy Full Site Data as JSON</span>
-              </button>
-              <button class="btn btn-gold btn-sm" onclick="AdminPortal.exportData()">
-                <span>💾 Export All Data (JSON Backup)</span>
-              </button>
-              
-              <label class="btn btn-outline btn-sm" style="cursor: pointer;">
-                <span>📥 Import Backup File</span>
-                <input type="file" accept=".json" onchange="AdminPortal.importData(event)" style="display: none;" />
-              </label>
-
-              <button class="btn btn-sm" style="background: #ba1a1a; color: white;" onclick="AdminPortal.resetAllDefaults()">
-                <span>⚠️ Reset to Demo Defaults</span>
-              </button>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- Footer -->
-      <div class="admin-footer">
-        <span style="font-size: 0.82rem; color: var(--theme-text-muted);">Changes save instantly in your browser</span>
-        <button class="btn btn-primary btn-sm" onclick="AdminPortal.close()">Done &amp; Close</button>
-      </div>
-    </div>
-  </div>
+  <!-- Admin Dashboard Modal is lazy-injected by assets/js/admin.js only when ?admin=owner is accessed -->
 
   <!-- Mobile Bottom Sticky Conversion Bar -->
   <aside class="mobile-sticky-bar" aria-label="Mobile Quick Contact Actions">
@@ -1549,9 +829,9 @@
   </aside>
 
   <!-- Scripts -->
-  <script src="assets/js/data.js?v=4.6"></script>
-  <script src="assets/js/app.js?v=4.6"></script>
-  <script type="module" src="assets/js/firebase-init.js?v=4.6"></script>
+  <script src="assets/js/data.js?v=5.0"></script>
+  <script src="assets/js/app.js?v=5.0"></script>
+  <script type="module" src="assets/js/firebase-init.js?v=5.0"></script>
     <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>

@@ -100,7 +100,7 @@ const DEFAULT_MEHNDI_DATA = {
     },
     contact: {
       tag: "Reserve Your Date",
-      title: "Connect on whatsapp",
+      title: "Connect on WhatsApp",
       subtitle: "Share your wedding or celebration date in Hazaribagh below to immediately reserve your slot on WhatsApp."
     }
   },
@@ -480,6 +480,20 @@ const LocalDB = {
   }
 };
 
+// Shared HTML/attribute escaping helpers to keep dynamic rendering XSS-safe
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value).replace(/\\/g, '\\\\');
+}
+
 // Data service helper with LocalStorage & High-Capacity IndexedDB sync
 const DataService = {
   STORAGE_KEY: "mehndi_atelier_data_v6",
@@ -547,7 +561,7 @@ const DataService = {
     };
   },
 
-  save(data) {
+  save(data, options = {}) {
     try {
       // 1. Separate heavy gallery to prevent exceeding 5MB LocalStorage quota
       const { gallery, ...settingsOnly } = data;
@@ -574,14 +588,17 @@ const DataService = {
       }
 
       // 4. Update in-memory AppState
+      const updatedState = {
+        ...data,
+        gallery: gallery || (typeof AppState !== 'undefined' && AppState.data && AppState.data.gallery) || []
+      };
       if (typeof AppState !== 'undefined') {
-        AppState.data = {
-          ...data,
-          gallery: gallery || (AppState.data && AppState.data.gallery) || []
-        };
+        AppState.data = updatedState;
       }
 
-      window.dispatchEvent(new CustomEvent("mehndi_data_updated", { detail: data }));
+      window.dispatchEvent(new CustomEvent("mehndi_data_updated", {
+        detail: { data: updatedState, silentToast: Boolean(options.silentToast) }
+      }));
 
       // 5. Worldwide Cloud Sync via Firestore
       if (typeof window.saveFirestoreData === 'function') {
@@ -598,12 +615,22 @@ const DataService = {
 
   reset() {
     try {
-      localStorage.removeItem(this.STORAGE_KEY);
-      localStorage.removeItem("mehndi_atelier_data_v4");
-      localStorage.removeItem("mehndi_atelier_data_v3");
-      localStorage.removeItem("mehndi_atelier_data_v2");
-      localStorage.removeItem("mehndi_atelier_data");
-      window.dispatchEvent(new CustomEvent("mehndi_data_updated", { detail: DEFAULT_MEHNDI_DATA }));
+      [
+        this.STORAGE_KEY,
+        "mehndi_atelier_data_v5",
+        "mehndi_atelier_data_v4",
+        "mehndi_atelier_data_v3",
+        "mehndi_atelier_data_v2",
+        "mehndi_atelier_data",
+        "mehndi_gallery_cache",
+        "mehndi_has_custom_gallery"
+      ].forEach(key => localStorage.removeItem(key));
+      if (typeof LocalDB !== 'undefined') {
+        LocalDB.set('mehndi_gallery_artworks', DEFAULT_MEHNDI_DATA.gallery);
+      }
+      window.dispatchEvent(new CustomEvent("mehndi_data_updated", {
+        detail: { data: DEFAULT_MEHNDI_DATA, silentToast: true }
+      }));
       return true;
     } catch (e) {
       console.error("Failed to reset localStorage:", e);
@@ -620,7 +647,7 @@ const DataService = {
       ...newReview,
       date: "Just Now"
     });
-    this.save(data);
+    this.save(data, { silentToast: true });
     return true;
   }
 };

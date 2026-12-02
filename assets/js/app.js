@@ -8,15 +8,31 @@ const AppState = {
   data: null,
   cart: [],
   activeGalleryCategory: 'all',
+  visibleGalleryIds: [],
   selectedArt: null,
   currentTheme: 'dark',
   userReviewRating: 5
 };
 
+const safeHtml = (val) => (typeof escapeHtml === 'function' ? escapeHtml(val) : String(val == null ? '' : val));
+const safeAttr = (val) => (typeof escapeAttr === 'function' ? escapeAttr(val) : safeHtml(val));
+
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   AppState.data = DataService.load();
+
+  // Support optional URL filter like gallery.html?category=bridal
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('category');
+    if (initialCat && document.getElementById('gallery-grid')) {
+      AppState.activeGalleryCategory = initialCat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', (btn.getAttribute('data-category') || '').toLowerCase() === initialCat.toLowerCase());
+      });
+    }
+  } catch (e) {}
 
   // Hydrate gallery from high-capacity LocalDB if present
   if (typeof LocalDB !== 'undefined') {
@@ -43,9 +59,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Listen for Live Admin Updates
   window.addEventListener('mehndi_data_updated', (e) => {
-    AppState.data = e.detail;
+    const payload = (e.detail && e.detail.data) ? e.detail.data : e.detail;
+    const silentToast = Boolean(e.detail && e.detail.silentToast);
+    AppState.data = payload;
     renderAllSections();
-    showToast("✨ Website updated with your latest changes!");
+    if (!silentToast) {
+      showToast("✨ Website updated with your latest changes!");
+    }
   });
 });
 
@@ -226,7 +246,9 @@ function renderHero() {
 
   const headlineEl = document.getElementById('hero-headline-title');
   if (headlineEl) {
-    headlineEl.innerHTML = `${h.headlineMain} <span class="text-gold">${h.headlineHighlight}</span> ${h.headlineEnd}`;
+    const p = AppState.data.profile || {};
+    const shortBrand = (p.brandName && p.brandName.includes('Atelier')) ? 'Sakshi Mehndi' : (p.brandName || 'Sakshi Mehndi');
+    headlineEl.innerHTML = `<span class="hero-brand-kicker">${safeHtml(shortBrand)}</span> ${safeHtml(h.headlineMain)} <span class="text-gold">${safeHtml(h.headlineHighlight)}</span> ${safeHtml(h.headlineEnd || '')}`;
   }
 }
 
@@ -240,10 +262,10 @@ function renderTrustPillars() {
   const pillars = AppState.data.trustPillars || [];
   container.innerHTML = pillars.map(tp => `
     <div class="trust-card glass-card">
-      <div class="trust-icon">${tp.icon}</div>
+      <div class="trust-icon">${safeHtml(tp.icon)}</div>
       <div>
-        <h4 class="trust-title">${tp.title}</h4>
-        <p class="trust-desc">${tp.desc}</p>
+        <h4 class="trust-title">${safeHtml(tp.title)}</h4>
+        <p class="trust-desc">${safeHtml(tp.desc)}</p>
       </div>
     </div>
   `).join('');
@@ -322,9 +344,9 @@ function renderAftercareSteps() {
   const steps = AppState.data.aftercareSteps || [];
   container.innerHTML = steps.map(s => `
     <div class="aftercare-step-card glass-card">
-      <div class="step-num">${s.num}</div>
-      <h4 class="step-title">${s.title}</h4>
-      <p class="step-desc">${s.desc}</p>
+      <div class="step-num">${safeHtml(s.num)}</div>
+      <h4 class="step-title">${safeHtml(s.title)}</h4>
+      <p class="step-desc">${safeHtml(s.desc)}</p>
     </div>
   `).join('');
 }
@@ -332,6 +354,36 @@ function renderAftercareSteps() {
 /* --------------------------------------------------------------------------
    GALLERY RENDER & FILTERING (PREVIEW ON HOME, FULL ON GALLERY.HTML)
    -------------------------------------------------------------------------- */
+function buildGalleryCardHtml(item) {
+  const displayLabel = item.categoryLabel || item.category || 'Bespoke Design';
+  const altText = item.title || `${displayLabel} Mehndi Design by Sakshi Mehndi Hazaribagh`;
+  const bookingLabel = item.title || displayLabel || 'Mehndi Design';
+
+  return `
+    <article class="art-card glass-card" data-category="${safeAttr(item.category)}">
+      <div class="art-thumb-wrap" onclick="openLightbox('${safeAttr(item.id)}')" role="button" tabindex="0" title="Click photo to preview" onkeydown="if(event.key==='Enter'||event.key===' '){openLightbox('${safeAttr(item.id)}');event.preventDefault();}">
+        <img src="${safeAttr(item.image)}" alt="${safeAttr(altText)}" loading="lazy" decoding="async" />
+        <span class="art-badge">${safeHtml(displayLabel)}</span>
+        <button class="art-zoom-btn" onclick="event.stopPropagation(); openLightbox('${safeAttr(item.id)}')" aria-label="Zoom Art" title="Zoom Photo">
+          🔍
+        </button>
+      </div>
+      <div class="art-body">
+        ${item.title ? `<h3 class="art-title">${safeHtml(item.title)}</h3>` : `<h3 class="art-title" style="font-size: 1rem; color: var(--theme-gold);">${safeHtml(displayLabel)}</h3>`}
+        ${item.description ? `<p class="art-desc">${safeHtml(item.description)}</p>` : ''}
+        <div class="art-actions">
+          <button class="btn btn-primary btn-sm" style="flex: 1;" onclick="bookArtViaWhatsApp('${safeAttr(bookingLabel)}', '${safeAttr(item.id)}')">
+            <span>💬 Book on WhatsApp</span>
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="openLightbox('${safeAttr(item.id)}')" title="Zoom Preview">
+            <span>Preview</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
 function renderGallery() {
   const items = AppState.data.gallery || [];
   const fullContainer = document.getElementById('gallery-grid');
@@ -342,6 +394,7 @@ function renderGallery() {
     const totalCount = items.length;
     // Show 4 clear spotlight artworks
     const previewItems = items.slice(0, 4);
+    AppState.visibleGalleryIds = items.map(it => it.id);
 
     // Pick 4 images to form the 2x2 blur mosaic inside the "View All" box
     let mosaicImages = [];
@@ -360,40 +413,17 @@ function renderGallery() {
     }
 
     const remainingCount = Math.max(1, totalCount - 4);
-
-    const normalCardsHtml = previewItems.map(item => `
-      <article class="art-card glass-card" data-category="${item.category}">
-        <div class="art-thumb-wrap" onclick="openLightbox('${item.id}')" role="button" tabindex="0" title="Click photo to preview" onkeydown="if(event.key==='Enter'||event.key===' '){openLightbox('${item.id}');event.preventDefault();}">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" />
-          <span class="art-badge">${item.categoryLabel || item.category}</span>
-          <button class="art-zoom-btn" onclick="event.stopPropagation(); openLightbox('${item.id}')" aria-label="Zoom Art" title="Zoom Photo">
-            🔍
-          </button>
-        </div>
-        <div class="art-body">
-          ${item.title ? `<h3 class="art-title">${item.title}</h3>` : `<h3 class="art-title" style="font-size: 1rem; color: var(--theme-gold);">${item.categoryLabel || 'Bespoke Design'}</h3>`}
-          ${item.description ? `<p class="art-desc">${item.description}</p>` : ''}
-          <div class="art-actions">
-            <button class="btn btn-primary btn-sm" style="flex: 1;" onclick="bookArtViaWhatsApp('${(item.title || item.categoryLabel || 'Mehndi Design').replace(/'/g, "\\'")}', '${item.id}')">
-              <span>💬 Book on WhatsApp</span>
-            </button>
-            <button class="btn btn-outline btn-sm" onclick="openLightbox('${item.id}')" title="Zoom Preview">
-              <span>Preview</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    `).join('');
+    const normalCardsHtml = previewItems.map(buildGalleryCardHtml).join('');
 
     // Dedicated "View All" box right next to the last image, featuring a 2x2 blurred photo collage
     const viewAllCardHtml = `
       <article class="art-card glass-card view-all-card" onclick="window.location.href='gallery.html'" role="button" tabindex="0" title="Click to view all ${totalCount} designs in full gallery" onkeydown="if(event.key==='Enter'||event.key===' '){window.location.href='gallery.html';event.preventDefault();}">
         <div class="art-thumb-wrap view-all-thumb-wrap">
           <div class="view-all-mosaic" aria-hidden="true">
-            <div class="mosaic-item"><img src="${mosaicImages[0]}" alt="Gallery Preview" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-item"><img src="${mosaicImages[1]}" alt="Gallery Preview" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-item"><img src="${mosaicImages[2]}" alt="Gallery Preview" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-item"><img src="${mosaicImages[3]}" alt="Gallery Preview" loading="lazy" decoding="async" /></div>
+            <div class="mosaic-item"><img src="${safeAttr(mosaicImages[0])}" alt="" loading="lazy" decoding="async" /></div>
+            <div class="mosaic-item"><img src="${safeAttr(mosaicImages[1])}" alt="" loading="lazy" decoding="async" /></div>
+            <div class="mosaic-item"><img src="${safeAttr(mosaicImages[2])}" alt="" loading="lazy" decoding="async" /></div>
+            <div class="mosaic-item"><img src="${safeAttr(mosaicImages[3])}" alt="" loading="lazy" decoding="async" /></div>
           </div>
           <div class="view-all-backdrop-glass" aria-hidden="true"></div>
           <div class="view-all-center-badge">
@@ -435,39 +465,19 @@ function renderGallery() {
       );
     }
 
+    AppState.visibleGalleryIds = filtered.map(it => it.id);
+
     if (filtered.length === 0) {
       fullContainer.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--theme-bg-subtle); border-radius: var(--radius-md);">
           <p style="color: var(--theme-text-muted); font-size: 1.1rem;">No artworks found matching your selection.</p>
-          <button class="btn btn-gold btn-sm" style="margin-top: 1rem;" onclick="filterGallery('all'); const input = document.getElementById('gallery-search-input'); if(input) input.value='';">Reset Filter &amp; Show All</button>
+          <button class="btn btn-gold btn-sm" style="margin-top: 1rem;" onclick="AppState.gallerySearchQuery=''; const input = document.getElementById('gallery-search-input'); if(input) input.value=''; filterGallery('all');">Reset Filter &amp; Show All</button>
         </div>
       `;
       return;
     }
 
-    fullContainer.innerHTML = filtered.map(item => `
-      <article class="art-card glass-card" data-category="${item.category}">
-        <div class="art-thumb-wrap" onclick="openLightbox('${item.id}')" role="button" tabindex="0" title="Click photo to preview" onkeydown="if(event.key==='Enter'||event.key===' '){openLightbox('${item.id}');event.preventDefault();}">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" />
-          <span class="art-badge">${item.categoryLabel || item.category}</span>
-          <button class="art-zoom-btn" onclick="event.stopPropagation(); openLightbox('${item.id}')" aria-label="Zoom Art" title="Zoom Photo">
-            🔍
-          </button>
-        </div>
-        <div class="art-body">
-          ${item.title ? `<h3 class="art-title">${item.title}</h3>` : `<h3 class="art-title" style="font-size: 1rem; color: var(--theme-gold);">${item.categoryLabel || 'Bespoke Design'}</h3>`}
-          ${item.description ? `<p class="art-desc">${item.description}</p>` : ''}
-          <div class="art-actions">
-            <button class="btn btn-primary btn-sm" style="flex: 1;" onclick="bookArtViaWhatsApp('${(item.title || item.categoryLabel || 'Mehndi Design').replace(/'/g, "\\'")}', '${item.id}')">
-              <span>💬 Book on WhatsApp</span>
-            </button>
-            <button class="btn btn-outline btn-sm" onclick="openLightbox('${item.id}')" title="Zoom Preview">
-              <span>Preview</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    `).join('');
+    fullContainer.innerHTML = filtered.map(buildGalleryCardHtml).join('');
   }
 }
 
@@ -510,11 +520,30 @@ function openLightbox(artId) {
   const title = document.getElementById('lightbox-title');
   const desc = document.getElementById('lightbox-desc');
 
-  if (img) img.src = art.image;
+  if (img) {
+    img.src = art.image;
+    img.alt = art.title || `${art.categoryLabel || 'Bridal Mehndi'} Design by Sakshi Mehndi Hazaribagh`;
+  }
   if (title) title.textContent = art.title || art.categoryLabel || 'Bespoke Mehndi Art';
   if (desc) desc.textContent = art.description || '';
 
-  modal.classList.add('open');
+  const showNav = (AppState.visibleGalleryIds && AppState.visibleGalleryIds.length > 1) || ((AppState.data.gallery || []).length > 1);
+  document.querySelectorAll('.lightbox-nav-btn').forEach(btn => {
+    btn.style.display = showNav ? 'flex' : 'none';
+  });
+
+  if (modal) modal.classList.add('open');
+}
+
+function navigateLightbox(delta) {
+  if (!AppState.selectedArt) return;
+  const ids = (AppState.visibleGalleryIds && AppState.visibleGalleryIds.length > 0)
+    ? AppState.visibleGalleryIds
+    : (AppState.data.gallery || []).map(a => a.id);
+  if (!ids.length) return;
+  const idx = ids.indexOf(AppState.selectedArt.id);
+  const nextIdx = idx === -1 ? 0 : (idx + delta + ids.length) % ids.length;
+  openLightbox(ids[nextIdx]);
 }
 
 function closeLightbox() {
@@ -542,14 +571,14 @@ function renderServices() {
         <div class="service-icon-box" style="margin-bottom: 0;">⚜</div>
         <span class="quote-badge">Custom Bespoke Quote</span>
       </div>
-      <h3 class="service-title">${srv.title}</h3>
-      <p class="service-subtitle-text">${srv.subtitle || ''}</p>
-      <p class="service-desc">${srv.description}</p>
+      <h3 class="service-title">${safeHtml(srv.title)}</h3>
+      <p class="service-subtitle-text">${safeHtml(srv.subtitle || '')}</p>
+      <p class="service-desc">${safeHtml(srv.description)}</p>
       <ul class="service-features">
-        ${(srv.features || []).map(f => `<li><span>✓</span> ${f}</li>`).join('')}
+        ${(srv.features || []).map(f => `<li><span>✓</span> ${safeHtml(f)}</li>`).join('')}
       </ul>
       <div style="margin-top: auto; padding-top: 1rem; width: 100%;">
-        <button class="btn btn-primary" onclick="requestRateCardWhatsApp('${srv.title}')" style="width: 100%;">
+        <button class="btn btn-primary" onclick="requestRateCardWhatsApp('${safeAttr(srv.title)}')" style="width: 100%;">
           <span>Request Rate Card on WhatsApp</span>
         </button>
       </div>
@@ -580,19 +609,19 @@ function renderProducts() {
   container.innerHTML = products.map(prod => `
     <article class="product-card glass-card">
       <div class="product-thumb">
-        <img src="${prod.image}" alt="${prod.name}" loading="lazy" decoding="async" />
-        ${prod.badge ? `<span class="product-badge">${prod.badge}</span>` : ''}
+        <img src="${safeAttr(prod.image)}" alt="${safeAttr(prod.name)}" loading="lazy" decoding="async" />
+        ${prod.badge ? `<span class="product-badge">${safeHtml(prod.badge)}</span>` : ''}
       </div>
       <div class="product-info">
         <div class="product-rating">
-          <span>★ ${prod.rating || '5.0'}</span>
-          <span style="color: var(--theme-text-subtle); font-weight: normal;">(${prod.reviewsCount || 40}+ reviews)</span>
+          <span>★ ${safeHtml(prod.rating || '5.0')}</span>
+          <span style="color: var(--theme-text-subtle); font-weight: normal;">(${safeHtml(prod.reviewsCount || 40)}+ reviews)</span>
         </div>
-        <h3 class="product-name">${prod.name}</h3>
-        <p class="product-desc">${prod.description}</p>
-        ${prod.weight ? `<div style="font-size: 0.78rem; color: var(--theme-text-muted); margin-bottom: 0.65rem;"><span>📦 ${prod.weight}</span></div>` : ''}
+        <h3 class="product-name">${safeHtml(prod.name)}</h3>
+        <p class="product-desc">${safeHtml(prod.description)}</p>
+        ${prod.weight ? `<div style="font-size: 0.78rem; color: var(--theme-text-muted); margin-bottom: 0.65rem;"><span>📦 ${safeHtml(prod.weight)}</span></div>` : ''}
         <div style="margin-top: auto; padding-top: 0.85rem;">
-          <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="enquireProductWhatsApp('${prod.id}')">
+          <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="enquireProductWhatsApp('${safeAttr(prod.id)}')">
             <span>🛍️ Order on WhatsApp</span>
           </button>
         </div>
@@ -640,31 +669,32 @@ function renderCourses() {
   container.innerHTML = courses.map(course => {
     const isOnline = course.id === 'course-online' || (course.title && course.title.toLowerCase().includes('online'));
     const btnClass = isOnline ? 'online-class-enquiry-btn' : 'offline-class-enquiry-btn';
-    const btnAction = isOnline ? `enquireOnlineCourse('${course.title.replace(/'/g, "\\'")}')` : `enquireOfflineCourse('${course.title.replace(/'/g, "\\'")}')`;
+    const courseTitleAttr = safeAttr(course.title);
+    const btnAction = isOnline ? `enquireOnlineCourse('${courseTitleAttr}')` : `enquireOfflineCourse('${courseTitleAttr}')`;
     const btnLabel = isOnline ? 'Enquire Online Classes on WhatsApp 🎓' : 'Enquire Offline Classes on WhatsApp 📍';
     const formOccasion = isOnline ? 'Online Mehndi Classes' : 'Offline Mehndi Classes (Hurhuru Studio)';
 
     return `
     <article class="course-card glass-card masterclass-card-item" onclick="${btnAction}" style="cursor: pointer;" title="Click to enquire on WhatsApp">
       <div class="course-thumb">
-        <img src="${course.image || 'assets/images/teach_mehndi.jpg'}" alt="${course.title}" loading="lazy" decoding="async" />
-        <span class="course-badge">${course.badge || (isOnline ? 'Online Classes' : 'Studio Classes')}</span>
+        <img src="${safeAttr(course.image || 'assets/images/teach_mehndi.jpg')}" alt="${courseTitleAttr}" loading="lazy" decoding="async" />
+        <span class="course-badge">${safeHtml(course.badge || (isOnline ? 'Online Classes' : 'Studio Classes'))}</span>
       </div>
       <div class="course-body">
         <div class="course-meta">
-          <span>${isOnline ? '🌐 ' + (course.mode || 'Online Instruction') : '📍 ' + (course.mode || 'Hurhuru Studio, Hazaribagh')}</span>
+          <span>${isOnline ? '🌐 ' + safeHtml(course.mode || 'Online Instruction') : '📍 ' + safeHtml(course.mode || 'Hurhuru Studio, Hazaribagh')}</span>
           <span>🎓 All Skill Levels Welcome</span>
         </div>
-        <h3 class="course-title">${course.title}</h3>
-        <p class="course-desc">${course.description}</p>
+        <h3 class="course-title">${safeHtml(course.title)}</h3>
+        <p class="course-desc">${safeHtml(course.description)}</p>
         
         <h5 style="font-size: 0.82rem; font-weight: 700; color: var(--theme-gold); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Curriculum Highlights:</h5>
         <ul class="curriculum-list">
-          ${(course.curriculum || []).map(c => `<li><span>✦</span> ${c}</li>`).join('')}
+          ${(course.curriculum || []).map(c => `<li><span>✦</span> ${safeHtml(c)}</li>`).join('')}
         </ul>
 
         <div style="background: var(--theme-bg-subtle); padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.82rem; color: var(--theme-text-muted); border: 1px solid var(--theme-border-subtle);">
-          <strong>${isOnline ? '💻 Learning Materials:' : '🎁 Studio Practice Kit:'}</strong> ${course.kitText || 'Digital curriculum guides & practice templates.'}
+          <strong>${isOnline ? '💻 Learning Materials:' : '🎁 Studio Practice Kit:'}</strong> ${safeHtml(course.kitText || 'Digital curriculum guides & practice templates.')}
         </div>
 
         <div class="course-footer" style="margin-top: auto; display: flex; flex-direction: column; gap: 0.75rem;">
@@ -715,14 +745,14 @@ function renderReviews() {
   container.innerHTML = reviews.map(r => `
     <div class="review-card glass-card">
       <div class="review-stars">
-        ${'★'.repeat(r.rating || 5)}
+        ${'★'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)))}
       </div>
-      <p class="review-text">"${r.comment}"</p>
+      <p class="review-text">"${safeHtml(r.comment)}"</p>
       <div class="review-author">
-        <div class="author-avatar">${(r.name || 'B').charAt(0)}</div>
+        <div class="author-avatar">${safeHtml((r.name || 'B').charAt(0).toUpperCase())}</div>
         <div>
-          <div class="author-name">${r.name}</div>
-          <div class="author-role">${r.role} • ${r.city}</div>
+          <div class="author-name">${safeHtml(r.name)}</div>
+          <div class="author-role">${safeHtml(r.role)} • ${safeHtml(r.city)}</div>
         </div>
       </div>
     </div>
@@ -901,6 +931,21 @@ function initModals() {
       if (e.target === lb) closeLightbox();
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    const lightboxOpen = lb && lb.classList.contains('open');
+    if (e.key === 'Escape') {
+      if (lightboxOpen) closeLightbox();
+      const reviewOverlay = document.getElementById('review-modal-overlay');
+      if (reviewOverlay && reviewOverlay.classList.contains('open')) reviewOverlay.classList.remove('open');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (mobileDrawer && mobileDrawer.classList.contains('open')) mobileDrawer.classList.remove('open');
+    } else if (lightboxOpen && e.key === 'ArrowLeft') {
+      navigateLightbox(-1);
+    } else if (lightboxOpen && e.key === 'ArrowRight') {
+      navigateLightbox(1);
+    }
+  });
 }
 
 function showToast(message) {
@@ -1034,7 +1079,7 @@ function initScrollRevealAnimations() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.03, rootMargin: '0px 0px 60px 0px' });
 
   document.querySelectorAll('.glass-card, .section-header, .trust-pillar-card, .aftercare-step').forEach(el => {
     el.classList.add('reveal-on-scroll');
@@ -1051,7 +1096,7 @@ function initScrollRevealAnimations() {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('admin') === 'owner' || window.location.search.includes('admin=owner')) {
       const script = document.createElement('script');
-      script.src = 'assets/js/admin.js?v=4.6';
+      script.src = 'assets/js/admin.js?v=5.0';
       script.defer = true;
       document.body.appendChild(script);
     }
